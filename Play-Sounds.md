@@ -14,14 +14,15 @@ sounds_manager.add("path/to/sound2.wav", "sound2")
 import asyncio
 
 async def main():
+    await scheduler.play_soon(sounds_manager["sound1"])
+    @loop.execute_to_loop(120)
+    async def _():
+        await scheduler.play_later(0.5, sounds_manager["sound2"])  # play after 0.5s delay
+    @loop.execute_to_loop(240)
+    async def _():
+        loop.stop() # break loop and stream stop
     async for _ in loop:
-        await scheduler.play_soon(sounds_manager["sound1"])
-        @loop.execute_to_loop(120)
-        async def _():
-            await scheduler.play_later(0.5, sounds_manager["sound2"])  # play after 0.5s delay
-        @loop.execute_to_loop(240)
-        async def _():
-            loop.stop() # break loop and stream stop
+        pass
 
 loop.execute(main)
 
