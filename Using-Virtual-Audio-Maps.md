@@ -40,10 +40,13 @@ async def task():
     await scheduler.play_soon(audio_map.mix())
     scheduler.set_tps(20)
 
+    @loop.execute_to_tick(240)
+    async def func():
+        loop.stop()
+
     async for _ in loop:
-        @loop.execute_to_tick(240)
-        async def func():
-            loop.stop()
+        pass
+
 ```
 
 ---
