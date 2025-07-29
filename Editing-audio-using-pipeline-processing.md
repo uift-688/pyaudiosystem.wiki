@@ -15,7 +15,7 @@ driver, loop, scheduler, sound = build_system(44100)
 Create an `AudioPipeline` with two transformations:
 
 ```python
-pipeline = AudioPipeline(driver,
+pipeline = AudioPipeline(
     lambda data: data * -1,     # Invert waveform
     lambda data: data[::-1]     # Reverse time
 )
