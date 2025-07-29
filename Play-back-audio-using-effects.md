@@ -32,7 +32,7 @@ sound.add("sound1.wav", "main")
 Use `AudioEffecter` to invert the waveform and register the result as a new sound:
 
 ```python
-effecter = AudioEffecter(driver)
+effecter = AudioEffecter()
 effecter.inversion("main", "main2")
 ```
 
