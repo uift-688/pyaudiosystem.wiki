@@ -7,7 +7,7 @@ driver, loop, scheduler, sound = build_system(44100)
 Create an `AudioMap` with a buffer size of 500 samples:
 
 ```python
-audio_map = AudioMap(driver, 500)
+audio_map = AudioMap(500)
 ```
 
 ---
